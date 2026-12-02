@@ -547,9 +547,6 @@ const buildMunicipalServices = async (): Promise<InventoryEntry[]> => {
   }))
 }
 
-/** Nalgoo pads a good part of its strings, so everything taken from an offer is trimmed. */
-const getTrimmed = (value: string | null | undefined) => getFirstNonEmpty(value)?.trim()
-
 /**
  * Nalgoo dates carry an offset (`2026-09-02T13:36:38+02:00`) while everything else in the inventory is in UTC. The
  * entries are sorted by comparing those strings, so an offset would place a job offer by its wall clock instead of its
@@ -561,20 +558,23 @@ const getUtcDate = (value: string | null | undefined) => {
   return Number.isNaN(date.getTime()) ? null : date.toISOString()
 }
 
+/** Nalgoo names the forms instead of slugging them, so the entry carries the names themselves. */
+const getEmploymentForms = (jobOffer: NalgooJobOffersResponse) => {
+  const names = jobOffer.employmentForms.map((form) => form.name)
+
+  return names.length > 0 ? names : undefined
+}
+
 /**
  * Job offers are Nalgoo's content - the website only lists them, so an offer's url points to Nalgoo and the offers
  * returned without one are left out, there being nothing to send a visitor to.
  *
  * Nalgoo is a third party the inventory does not control, so a failed fetch costs this content type instead of the
  * whole snapshot, the same way an unreachable GINIS does.
+ *
+ * The offers come already trimmed, with the empty strings turned to null, from `getNalgooJobOffers` - the nulls become
+ * undefined here, so the fields the offer doesn't fill in are left out of the entry, like in the other content types.
  */
-/** Nalgoo names the forms instead of slugging them, so the entry carries the names themselves. */
-const getEmploymentForms = (jobOffer: NalgooJobOffersResponse) => {
-  const names = jobOffer.employmentForms.map((form) => form.name.trim()).filter(Boolean)
-
-  return names.length > 0 ? names : undefined
-}
-
 const buildJobOffers = async (): Promise<InventoryEntry[]> => {
   let jobOffers: NalgooJobOffersResponse[]
 
@@ -589,7 +589,7 @@ const buildJobOffers = async (): Promise<InventoryEntry[]> => {
 
   return jobOffers
     .map((jobOffer) => {
-      const url = getTrimmed(jobOffer.url)
+      const { url } = jobOffer
 
       if (!url) {
         return null
@@ -599,14 +599,14 @@ const buildJobOffers = async (): Promise<InventoryEntry[]> => {
         ...getBase('job-offer', {
           documentId: String(jobOffer.id),
           url,
-          title: jobOffer.title.trim(),
+          title: jobOffer.title,
           addedAt: getUtcDate(jobOffer.publishedOn),
           modifiedAt: getUtcDate(jobOffer.updatedOn),
         }),
         'job-offer': getTypeData<JobOfferInventoryData>({
-          location: getTrimmed(jobOffer.location),
-          salary: getTrimmed(jobOffer.salary),
-          salaryInfo: getTrimmed(jobOffer.salaryInfo),
+          location: jobOffer.location ?? undefined,
+          salary: jobOffer.salary ?? undefined,
+          salaryInfo: jobOffer.salaryInfo ?? undefined,
           employmentForms: getEmploymentForms(jobOffer),
         }),
       }
