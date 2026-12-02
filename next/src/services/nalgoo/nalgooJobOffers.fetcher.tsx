@@ -7,7 +7,7 @@ export type NalgooJobOffersResponse = {
   updatedOn: string
   location: string | null
   salary: string | null
-  salaryInfo: string
+  salaryInfo: string | null
   url: string | null
   employmentForms: {
     id: number

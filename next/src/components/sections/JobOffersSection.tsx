@@ -31,23 +31,8 @@ const JobOffersSection = ({ section }: JobOffersSectionProps) => {
     queryFn: () => fetchNalgooJobOffers(),
   })
 
-  const processedData = useMemo(() => {
-    if (!data?.length) return []
-
-    // Reverse the order to match how job offers are displayed on nalgoo homepage
-    // Trim all values, because nalgoo data often contain redundant spaces
-    return [...data].reverse().map((jobOffer) => ({
-      ...jobOffer,
-      title: jobOffer.title.trim(),
-      location: jobOffer.location?.trim() ?? null,
-      salary: jobOffer.salary?.trim() ?? null,
-      salaryInfo: jobOffer.salaryInfo.trim(),
-      employmentForms: jobOffer.employmentForms.map((item) => ({
-        ...item,
-        name: item.name.trim(),
-      })),
-    }))
-  }, [data])
+  // Reverse the order to match how job offers are displayed on nalgoo homepage
+  const processedData = useMemo(() => (data?.length ? [...data].reverse() : []), [data])
 
   const [pagination, setPagination] = useState({
     currentPage: 1,
@@ -97,9 +82,7 @@ const JobOffersSection = ({ section }: JobOffersSectionProps) => {
                   <div className="self-center">
                     <PaginationWithInput
                       currentPage={pagination.currentPage}
-                      totalCount={
-                        totalItems > 0 ? Math.ceil(totalItems / pagination.pageSize) : 1
-                      }
+                      totalCount={totalItems > 0 ? Math.ceil(totalItems / pagination.pageSize) : 1}
                       onPageChange={(newPage) => {
                         setPagination((prev) => ({ ...prev, currentPage: newPage }))
                       }}
