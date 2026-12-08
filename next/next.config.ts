@@ -350,6 +350,19 @@ const nextConfig: NextConfig = {
         destination: '/kultura-a-komunity/umelecke-diela-a-kulturne-dedicstvo',
         permanent: false,
       },
+      {
+        source:
+          '/socialne-sluzby-a-byvanie/socialne-sluzby-a-zariadenia/mestsky-terenny-tim-program-mladez',
+        destination:
+          '/socialne-sluzby-a-byvanie/socialne-sluzby-a-zariadenia/izba-pomoc-pre-mladez-v-bratislave',
+        permanent: false,
+      },
+      {
+        source: '/socialne-sluzby-a-byvanie/socialne-sluzby-a-zariadenia/klub-izba',
+        destination:
+          '/socialne-sluzby-a-byvanie/socialne-sluzby-a-zariadenia/izba-pomoc-pre-mladez-v-bratislave',
+        permanent: false,
+      },
     ]
   },
 }
