@@ -48,17 +48,31 @@ const getHostnameFromUrl = (url: string) => {
 
 const CookieConsentGate = (props: Props) => {
   const { t } = useTranslation()
-  const { consent } = useCookiebotConsent()
+  const { consent, isReady } = useCookiebotConsent()
   const { showCookiebotBanner, cookiebotBannerFailure, dismissCookiebotBannerFailure } =
     useCookiebotBanner()
 
   const { variant, children, providerName, contentUrl, style, className } = props
 
   if (
-    isCookieConsentCompliantToCookiePolicy(consent) ||
-    environment.featureFlagCookieConsentGate !== 'true'
+    environment.featureFlagCookieConsentGate !== 'true' ||
+    (isReady && isCookieConsentCompliantToCookiePolicy(consent))
   ) {
     return <>{children}</>
+  }
+
+  if (!isReady) {
+    return (
+      <div
+        data-ai-crawl-exclude
+        aria-busy="true"
+        className={cn(
+          'min-h-36 w-full animate-pulse rounded-lg bg-background-passive-secondary',
+          className,
+        )}
+        style={style}
+      />
+    )
   }
 
   return (
