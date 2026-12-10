@@ -91,7 +91,7 @@
     "@types/react-dom": "19.2.4",
     "@types/rss": "0.0.32",
     "eslint": "9.39.1",
-    "i18next-cli": "1.61.0",
+    "i18next-cli": "1.96.0",
     "postcss": "8.5.25",
     "prettier": "3.8.3",
     "prettier-plugin-tailwindcss": "0.8.1",
