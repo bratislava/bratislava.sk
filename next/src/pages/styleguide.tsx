@@ -12,6 +12,7 @@ import CategoryCardShowcase from '@/src/components/styleguide/showcases/Category
 import ColumnsShowcase from '@/src/components/styleguide/showcases/ColumnsShowcase'
 import ContactsShowcase from '@/src/components/styleguide/showcases/ContactsShowcase'
 import DisclosureShowcase from '@/src/components/styleguide/showcases/DisclosureShowcase'
+import DividerShowcase from '@/src/components/styleguide/showcases/DividerShowcase'
 import HomepageHorizontalCardShowcase from '@/src/components/styleguide/showcases/HomepageHorizontalCardShowcase'
 import IconShowCase from '@/src/components/styleguide/showcases/IconShowcase'
 import MarkdownShowcase from '@/src/components/styleguide/showcases/MarkdownShowcase'
@@ -46,6 +47,7 @@ const showcases = [
   { id: 'icon', label: 'Icon', component: <IconShowCase /> },
   { id: 'alert', label: 'Alert', component: <AlertShowCase /> },
   { id: 'disclosure', label: 'Disclosure', component: <DisclosureShowcase /> },
+  { id: 'divider', label: 'Divider', component: <DividerShowcase /> },
   { id: 'banner', label: 'Banner', component: <BannerShowCase /> },
   {
     id: 'announcement-banner',
