@@ -1511,12 +1511,10 @@ export interface ApiUrbanStudyUrbanStudy extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private
     fullTitle: Schema.Attribute.String
-    graphicPart: Schema.Attribute.Component<'sections.urban-study-part', true>
     links: Schema.Attribute.Component<'blocks.common-link', true>
     locale: Schema.Attribute.String & Schema.Attribute.Private
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::urban-study.urban-study'> &
       Schema.Attribute.Private
-    mapLinkPart: Schema.Attribute.Component<'sections.map-link-part', false>
     preparedBy: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Hlavn\u00E9 mesto Slovenskej republiky Bratislava'>
     procuredBy: Schema.Attribute.String &
@@ -1524,7 +1522,6 @@ export interface ApiUrbanStudyUrbanStudy extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime
     regulations: Schema.Attribute.Relation<'manyToMany', 'api::regulation.regulation'>
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required
-    textPart: Schema.Attribute.Component<'sections.urban-study-part', false>
     title: Schema.Attribute.String & Schema.Attribute.Required
     updatedAt: Schema.Attribute.DateTime
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> & Schema.Attribute.Private
