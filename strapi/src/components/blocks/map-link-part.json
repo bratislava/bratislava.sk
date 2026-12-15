@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_blocks_map_link_parts",
+  "info": {
+    "displayName": "Map Link Part"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "text"
+    },
+    "link": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "config": {}
+}

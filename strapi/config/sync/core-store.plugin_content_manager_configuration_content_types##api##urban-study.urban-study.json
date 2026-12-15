@@ -193,7 +193,7 @@
       },
       "urbanStudyParts": {
         "edit": {
-          "label": "Časti",
+          "label": "Časti (Nepoužívať)",
           "description": "",
           "placeholder": "",
           "visible": true,
@@ -202,6 +202,48 @@
         },
         "list": {
           "label": "urbanStudyParts",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "textPart": {
+        "edit": {
+          "label": "Textová časť",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "textPart",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "mapLinkPart": {
+        "edit": {
+          "label": "Webová mapová aplikácia",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "mapLinkPart",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "graphicPart": {
+        "edit": {
+          "label": "Grafická časť",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "graphicPart",
           "searchable": false,
           "sortable": false
         }
@@ -354,14 +396,32 @@
         ],
         [
           {
-            "name": "urbanStudyParts",
+            "name": "regulations",
             "size": 12
           }
         ],
         [
           {
-            "name": "regulations",
+            "name": "textPart",
             "size": 12
+          }
+        ],
+        [
+          {
+            "name": "mapLinkPart",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "graphicPart",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "completionDate",
+            "size": 4
           }
         ],
         [
@@ -369,14 +429,13 @@
             "name": "links",
             "size": 12
           }
+        ],
+        [
+          {
+            "name": "urbanStudyParts",
+            "size": 12
+          }
         ]
-      ],
-      "list": [
-        "id",
-        "title",
-        "slug",
-        "year",
-        "updatedAt"
       ]
     },
     "uid": "api::urban-study.urban-study"

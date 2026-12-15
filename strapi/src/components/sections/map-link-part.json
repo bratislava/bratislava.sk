@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_map_link_parts",
+  "info": {
+    "displayName": "Map Link Part"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "component": "blocks.map-link-part",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

@@ -881,6 +881,26 @@ input ComponentBlocksLandingPageBannerInput {
   variant: ENUM_COMPONENTBLOCKSLANDINGPAGEBANNER_VARIANT
 }
 
+type ComponentBlocksMapLinkPart {
+  id: ID!
+  link: String!
+  text: String
+}
+
+input ComponentBlocksMapLinkPartFiltersInput {
+  and: [ComponentBlocksMapLinkPartFiltersInput]
+  link: StringFilterInput
+  not: ComponentBlocksMapLinkPartFiltersInput
+  or: [ComponentBlocksMapLinkPartFiltersInput]
+  text: StringFilterInput
+}
+
+input ComponentBlocksMapLinkPartInput {
+  id: ID
+  link: String
+  text: String
+}
+
 type ComponentBlocksNumbersOverviewItem {
   id: ID!
   number: String!
@@ -2186,6 +2206,29 @@ input ComponentSectionsLinksInput {
   titleLevel: ENUM_COMPONENTSECTIONSLINKS_TITLELEVEL
 }
 
+type ComponentSectionsMapLinkPart {
+  id: ID!
+  items(filters: ComponentBlocksMapLinkPartFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksMapLinkPart]
+  text: String
+  title: String
+}
+
+input ComponentSectionsMapLinkPartFiltersInput {
+  and: [ComponentSectionsMapLinkPartFiltersInput]
+  items: ComponentBlocksMapLinkPartFiltersInput
+  not: ComponentSectionsMapLinkPartFiltersInput
+  or: [ComponentSectionsMapLinkPartFiltersInput]
+  text: StringFilterInput
+  title: StringFilterInput
+}
+
+input ComponentSectionsMapLinkPartInput {
+  id: ID
+  items: [ComponentBlocksMapLinkPartInput]
+  text: String
+  title: String
+}
+
 type ComponentSectionsNarrowText {
   content: String
   id: ID!
@@ -3431,7 +3474,7 @@ type GeneralRelationResponseCollection {
   nodes: [General!]!
 }
 
-union GenericMorph = AdminGroup | Alert | Article | ArticleCategory | Asset | AssetCategory | ComponentAccordionItemsFlatText | ComponentAccordionItemsInstitution | ComponentBlocksCardLink | ComponentBlocksColumnsItem | ComponentBlocksColumnsListItem | ComponentBlocksCommonLink | ComponentBlocksComparisonCard | ComponentBlocksComparisonItem | ComponentBlocksContactCard | ComponentBlocksContactDirectionsCard | ComponentBlocksContactPersonCard | ComponentBlocksFile | ComponentBlocksFileItem | ComponentBlocksFooterColumn | ComponentBlocksHomepageHighlightsItem | ComponentBlocksIframe | ComponentBlocksInBa | ComponentBlocksLandingPageBanner | ComponentBlocksNumbersOverviewItem | ComponentBlocksNumericalListItem | ComponentBlocksOpeningHoursAlertMessage | ComponentBlocksOpeningHoursItem | ComponentBlocksPageCardsItem | ComponentBlocksPageLink | ComponentBlocksPartner | ComponentBlocksProcessTimelineStep | ComponentBlocksProcessTimelineSubstep | ComponentBlocksProsAndConsCard | ComponentBlocksSubnavigationLink | ComponentBlocksTopServicesItem | ComponentBlocksUrbanStudyPartItem | ComponentBlocksVideo | ComponentGeneralHeader | ComponentGeneralHeaderLink | ComponentHeaderSectionsEvent | ComponentHeaderSectionsFacility | ComponentMenuMenuItem | ComponentMenuMenuLink | ComponentMenuMenuSection | ComponentSectionsAccordion | ComponentSectionsAlert | ComponentSectionsAnnouncementBanner | ComponentSectionsArticles | ComponentSectionsArticlesLandingPage | ComponentSectionsAssets | ComponentSectionsBanner | ComponentSectionsColumnedText | ComponentSectionsColumns | ComponentSectionsColumnsList | ComponentSectionsComparisonSection | ComponentSectionsContactsSection | ComponentSectionsDivider | ComponentSectionsEvents | ComponentSectionsFacilities | ComponentSectionsFaqs | ComponentSectionsFileList | ComponentSectionsGallery | ComponentSectionsHomepageEvents | ComponentSectionsHomepageHighlights | ComponentSectionsHomepageMayorAndCouncil | ComponentSectionsHomepageTabs | ComponentSectionsIframe | ComponentSectionsIframeTabs | ComponentSectionsInbaLatestRelease | ComponentSectionsInbaReleases | ComponentSectionsJobOffers | ComponentSectionsLandingPage | ComponentSectionsLinks | ComponentSectionsNarrowText | ComponentSectionsNewsletter | ComponentSectionsNumbersOverview | ComponentSectionsNumericalList | ComponentSectionsOfficialBoard | ComponentSectionsOpeningHours | ComponentSectionsOrganizationalStructure | ComponentSectionsPageCards | ComponentSectionsPartners | ComponentSectionsProcessTimeline | ComponentSectionsProsAndConsSection | ComponentSectionsRegulations | ComponentSectionsSubnavigation | ComponentSectionsTextWithImage | ComponentSectionsTextWithImageOverlapped | ComponentSectionsTootootEvents | ComponentSectionsTopServices | ComponentSectionsUrbanStudies | ComponentSectionsUrbanStudyPart | ComponentSectionsVideos | ComponentSidebarsEmptySidebar | ComponentTaxAdministratorsTaxAdministrator | Faq | FaqCategory | Footer | General | Homepage | I18NLocale | InbaRelease | Menu | Page | PageCategory | Regulation | RegulationCategory | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | Tag | TaxAdministratorsList | UploadFile | UrbanStudy | UrbanStudyCategory | UrbanStudyState | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser
+union GenericMorph = AdminGroup | Alert | Article | ArticleCategory | Asset | AssetCategory | ComponentAccordionItemsFlatText | ComponentAccordionItemsInstitution | ComponentBlocksCardLink | ComponentBlocksColumnsItem | ComponentBlocksColumnsListItem | ComponentBlocksCommonLink | ComponentBlocksComparisonCard | ComponentBlocksComparisonItem | ComponentBlocksContactCard | ComponentBlocksContactDirectionsCard | ComponentBlocksContactPersonCard | ComponentBlocksFile | ComponentBlocksFileItem | ComponentBlocksFooterColumn | ComponentBlocksHomepageHighlightsItem | ComponentBlocksIframe | ComponentBlocksInBa | ComponentBlocksLandingPageBanner | ComponentBlocksMapLinkPart | ComponentBlocksNumbersOverviewItem | ComponentBlocksNumericalListItem | ComponentBlocksOpeningHoursAlertMessage | ComponentBlocksOpeningHoursItem | ComponentBlocksPageCardsItem | ComponentBlocksPageLink | ComponentBlocksPartner | ComponentBlocksProcessTimelineStep | ComponentBlocksProcessTimelineSubstep | ComponentBlocksProsAndConsCard | ComponentBlocksSubnavigationLink | ComponentBlocksTopServicesItem | ComponentBlocksUrbanStudyPartItem | ComponentBlocksVideo | ComponentGeneralHeader | ComponentGeneralHeaderLink | ComponentHeaderSectionsEvent | ComponentHeaderSectionsFacility | ComponentMenuMenuItem | ComponentMenuMenuLink | ComponentMenuMenuSection | ComponentSectionsAccordion | ComponentSectionsAlert | ComponentSectionsAnnouncementBanner | ComponentSectionsArticles | ComponentSectionsArticlesLandingPage | ComponentSectionsAssets | ComponentSectionsBanner | ComponentSectionsColumnedText | ComponentSectionsColumns | ComponentSectionsColumnsList | ComponentSectionsComparisonSection | ComponentSectionsContactsSection | ComponentSectionsDivider | ComponentSectionsEvents | ComponentSectionsFacilities | ComponentSectionsFaqs | ComponentSectionsFileList | ComponentSectionsGallery | ComponentSectionsHomepageEvents | ComponentSectionsHomepageHighlights | ComponentSectionsHomepageMayorAndCouncil | ComponentSectionsHomepageTabs | ComponentSectionsIframe | ComponentSectionsIframeTabs | ComponentSectionsInbaLatestRelease | ComponentSectionsInbaReleases | ComponentSectionsJobOffers | ComponentSectionsLandingPage | ComponentSectionsLinks | ComponentSectionsMapLinkPart | ComponentSectionsNarrowText | ComponentSectionsNewsletter | ComponentSectionsNumbersOverview | ComponentSectionsNumericalList | ComponentSectionsOfficialBoard | ComponentSectionsOpeningHours | ComponentSectionsOrganizationalStructure | ComponentSectionsPageCards | ComponentSectionsPartners | ComponentSectionsProcessTimeline | ComponentSectionsProsAndConsSection | ComponentSectionsRegulations | ComponentSectionsSubnavigation | ComponentSectionsTextWithImage | ComponentSectionsTextWithImageOverlapped | ComponentSectionsTootootEvents | ComponentSectionsTopServices | ComponentSectionsUrbanStudies | ComponentSectionsUrbanStudyPart | ComponentSectionsVideos | ComponentSidebarsEmptySidebar | ComponentTaxAdministratorsTaxAdministrator | Faq | FaqCategory | Footer | General | Homepage | I18NLocale | InbaRelease | Menu | Page | PageCategory | Regulation | RegulationCategory | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | Tag | TaxAdministratorsList | UploadFile | UrbanStudy | UrbanStudyCategory | UrbanStudyState | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser
 
 type Homepage {
   announcementBannerSection: ComponentSectionsAnnouncementBanner
@@ -5058,13 +5101,16 @@ type UrbanStudy {
   createdAt: DateTime
   documentId: ID!
   fullTitle: String
+  graphicPart(filters: ComponentSectionsUrbanStudyPartFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentSectionsUrbanStudyPart]
   links(filters: ComponentBlocksCommonLinkFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentBlocksCommonLink]
+  mapLinkPart: ComponentSectionsMapLinkPart
   preparedBy: String
   procuredBy: String
   publishedAt: DateTime
   regulations(filters: RegulationFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [Regulation]!
   regulations_connection(filters: RegulationFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): RegulationRelationResponseCollection
   slug: String!
+  textPart: ComponentSectionsUrbanStudyPart
   title: String!
   updatedAt: DateTime
   urbanStudyCategory: UrbanStudyCategory
@@ -5145,7 +5191,9 @@ input UrbanStudyFiltersInput {
   createdAt: DateTimeFilterInput
   documentId: IDFilterInput
   fullTitle: StringFilterInput
+  graphicPart: ComponentSectionsUrbanStudyPartFiltersInput
   links: ComponentBlocksCommonLinkFiltersInput
+  mapLinkPart: ComponentSectionsMapLinkPartFiltersInput
   not: UrbanStudyFiltersInput
   or: [UrbanStudyFiltersInput]
   preparedBy: StringFilterInput
@@ -5153,6 +5201,7 @@ input UrbanStudyFiltersInput {
   publishedAt: DateTimeFilterInput
   regulations: RegulationFiltersInput
   slug: StringFilterInput
+  textPart: ComponentSectionsUrbanStudyPartFiltersInput
   title: StringFilterInput
   updatedAt: DateTimeFilterInput
   urbanStudyCategory: UrbanStudyCategoryFiltersInput
@@ -5166,13 +5215,16 @@ input UrbanStudyInput {
   body: String
   completionDate: Date
   fullTitle: String
+  graphicPart: [ComponentSectionsUrbanStudyPartInput]
   links: [ComponentBlocksCommonLinkInput]
   locale: String
+  mapLinkPart: ComponentSectionsMapLinkPartInput
   preparedBy: String
   procuredBy: String
   publishedAt: DateTime
   regulations: [ID]
   slug: String
+  textPart: ComponentSectionsUrbanStudyPartInput
   title: String
   urbanStudyCategory: ID
   urbanStudyParts: [ComponentSectionsUrbanStudyPartInput]

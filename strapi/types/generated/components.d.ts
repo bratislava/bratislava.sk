@@ -256,6 +256,17 @@ export interface BlocksLandingPageBanner extends Struct.ComponentSchema {
   }
 }
 
+export interface BlocksMapLinkPart extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_map_link_parts'
+  info: {
+    displayName: 'Map Link Part'
+  }
+  attributes: {
+    link: Schema.Attribute.String & Schema.Attribute.Required
+    text: Schema.Attribute.Text
+  }
+}
+
 export interface BlocksNumbersOverviewItem extends Struct.ComponentSchema {
   collectionName: 'components_blocks_numbers_overview_items'
   info: {
@@ -1091,6 +1102,18 @@ export interface SectionsLinks extends Struct.ComponentSchema {
   }
 }
 
+export interface SectionsMapLinkPart extends Struct.ComponentSchema {
+  collectionName: 'components_sections_map_link_parts'
+  info: {
+    displayName: 'Map Link Part'
+  }
+  attributes: {
+    items: Schema.Attribute.Component<'blocks.map-link-part', true>
+    text: Schema.Attribute.Text
+    title: Schema.Attribute.String
+  }
+}
+
 export interface SectionsNarrowText extends Struct.ComponentSchema {
   collectionName: 'components_sections_narrow_texts'
   info: {
@@ -1445,6 +1468,7 @@ declare module '@strapi/strapi' {
       'blocks.iframe': BlocksIframe
       'blocks.in-ba': BlocksInBa
       'blocks.landing-page-banner': BlocksLandingPageBanner
+      'blocks.map-link-part': BlocksMapLinkPart
       'blocks.numbers-overview-item': BlocksNumbersOverviewItem
       'blocks.numerical-list-item': BlocksNumericalListItem
       'blocks.opening-hours-alert-message': BlocksOpeningHoursAlertMessage
@@ -1495,6 +1519,7 @@ declare module '@strapi/strapi' {
       'sections.job-offers': SectionsJobOffers
       'sections.landing-page': SectionsLandingPage
       'sections.links': SectionsLinks
+      'sections.map-link-part': SectionsMapLinkPart
       'sections.narrow-text': SectionsNarrowText
       'sections.newsletter': SectionsNewsletter
       'sections.numbers-overview': SectionsNumbersOverview

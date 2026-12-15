@@ -65,6 +65,21 @@
       "component": "sections.urban-study-part",
       "repeatable": true
     },
+    "textPart": {
+      "type": "component",
+      "component": "sections.urban-study-part",
+      "repeatable": false
+    },
+    "mapLinkPart": {
+      "type": "component",
+      "component": "sections.map-link-part",
+      "repeatable": false
+    },
+    "graphicPart": {
+      "type": "component",
+      "component": "sections.urban-study-part",
+      "repeatable": true
+    },
     "links": {
       "type": "component",
       "component": "blocks.common-link",
