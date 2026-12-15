@@ -34,6 +34,7 @@ export type Scalars = {
   PageSidebarDynamicZoneInput: { input: any; output: any }
   /** A time string with format HH:mm:ss.SSS */
   Time: { input: any; output: any }
+  UrbanStudyUrbanStudyPartsDynamicZoneInput: { input: any; output: any }
 }
 
 export type AdminGroup = {
@@ -6905,7 +6906,7 @@ export type UrbanStudy = {
   title: Scalars['String']['output']
   updatedAt?: Maybe<Scalars['DateTime']['output']>
   urbanStudyCategory?: Maybe<UrbanStudyCategory>
-  urbanStudyParts?: Maybe<Array<Maybe<ComponentSectionsUrbanStudyPart>>>
+  urbanStudyParts?: Maybe<Array<Maybe<UrbanStudyUrbanStudyPartsDynamicZone>>>
   urbanStudyState?: Maybe<UrbanStudyState>
   year?: Maybe<Scalars['String']['output']>
 }
@@ -6924,12 +6925,6 @@ export type UrbanStudyRegulationsArgs = {
 
 export type UrbanStudyRegulations_ConnectionArgs = {
   filters?: InputMaybe<RegulationFiltersInput>
-  pagination?: InputMaybe<PaginationArg>
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
-}
-
-export type UrbanStudyUrbanStudyPartsArgs = {
-  filters?: InputMaybe<ComponentSectionsUrbanStudyPartFiltersInput>
   pagination?: InputMaybe<PaginationArg>
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>
 }
@@ -7037,7 +7032,6 @@ export type UrbanStudyFiltersInput = {
   title?: InputMaybe<StringFilterInput>
   updatedAt?: InputMaybe<DateTimeFilterInput>
   urbanStudyCategory?: InputMaybe<UrbanStudyCategoryFiltersInput>
-  urbanStudyParts?: InputMaybe<ComponentSectionsUrbanStudyPartFiltersInput>
   urbanStudyState?: InputMaybe<UrbanStudyStateFiltersInput>
   year?: InputMaybe<StringFilterInput>
 }
@@ -7056,7 +7050,7 @@ export type UrbanStudyInput = {
   slug?: InputMaybe<Scalars['String']['input']>
   title?: InputMaybe<Scalars['String']['input']>
   urbanStudyCategory?: InputMaybe<Scalars['ID']['input']>
-  urbanStudyParts?: InputMaybe<Array<InputMaybe<ComponentSectionsUrbanStudyPartInput>>>
+  urbanStudyParts?: InputMaybe<Array<Scalars['UrbanStudyUrbanStudyPartsDynamicZoneInput']['input']>>
   urbanStudyState?: InputMaybe<Scalars['ID']['input']>
   year?: InputMaybe<Scalars['String']['input']>
 }
@@ -7132,6 +7126,11 @@ export type UrbanStudyStateRelationResponseCollection = {
   __typename?: 'UrbanStudyStateRelationResponseCollection'
   nodes: Array<UrbanStudyState>
 }
+
+export type UrbanStudyUrbanStudyPartsDynamicZone =
+  | ComponentSectionsLinks
+  | ComponentSectionsUrbanStudyPart
+  | Error
 
 export type UsersPermissionsCreateRolePayload = {
   __typename?: 'UsersPermissionsCreateRolePayload'
@@ -21643,26 +21642,49 @@ export type UrbanStudyEntityFragment = {
     slug: string
     title: string
   } | null
-  urbanStudyParts?: Array<{
-    __typename?: 'ComponentSectionsUrbanStudyPart'
-    title?: string | null
-    text?: string | null
-    items?: Array<{
-      __typename?: 'ComponentBlocksUrbanStudyPartItem'
-      id: string
-      title?: string | null
-      media: {
-        __typename?: 'UploadFile'
-        documentId: string
-        url: string
-        name: string
-        ext?: string | null
-        size: number
-        createdAt?: any | null
-        updatedAt?: any | null
+  urbanStudyParts?: Array<
+    | {
+        __typename: 'ComponentSectionsLinks'
+        title?: string | null
+        text?: string | null
+        titleLevelLinksSection?: Enum_Componentsectionslinks_Titlelevel | null
+        pageLinks?: Array<{
+          __typename?: 'ComponentBlocksPageLink'
+          url?: string | null
+          analyticsId?: string | null
+          label?: string | null
+          page?: {
+            __typename?: 'Page'
+            documentId: string
+            title: string
+            locale?: string | null
+            path?: string | null
+          } | null
+        } | null> | null
       }
-    } | null> | null
-  } | null> | null
+    | {
+        __typename: 'ComponentSectionsUrbanStudyPart'
+        title?: string | null
+        text?: string | null
+        items?: Array<{
+          __typename?: 'ComponentBlocksUrbanStudyPartItem'
+          id: string
+          title?: string | null
+          media: {
+            __typename?: 'UploadFile'
+            documentId: string
+            url: string
+            name: string
+            ext?: string | null
+            size: number
+            createdAt?: any | null
+            updatedAt?: any | null
+          }
+        } | null> | null
+      }
+    | { __typename: 'Error' }
+    | null
+  > | null
   regulations: Array<{
     __typename?: 'Regulation'
     regNumber: string
@@ -21821,26 +21843,49 @@ export type UrbanStudyBySlugQuery = {
       slug: string
       title: string
     } | null
-    urbanStudyParts?: Array<{
-      __typename?: 'ComponentSectionsUrbanStudyPart'
-      title?: string | null
-      text?: string | null
-      items?: Array<{
-        __typename?: 'ComponentBlocksUrbanStudyPartItem'
-        id: string
-        title?: string | null
-        media: {
-          __typename?: 'UploadFile'
-          documentId: string
-          url: string
-          name: string
-          ext?: string | null
-          size: number
-          createdAt?: any | null
-          updatedAt?: any | null
+    urbanStudyParts?: Array<
+      | {
+          __typename: 'ComponentSectionsLinks'
+          title?: string | null
+          text?: string | null
+          titleLevelLinksSection?: Enum_Componentsectionslinks_Titlelevel | null
+          pageLinks?: Array<{
+            __typename?: 'ComponentBlocksPageLink'
+            url?: string | null
+            analyticsId?: string | null
+            label?: string | null
+            page?: {
+              __typename?: 'Page'
+              documentId: string
+              title: string
+              locale?: string | null
+              path?: string | null
+            } | null
+          } | null> | null
         }
-      } | null> | null
-    } | null> | null
+      | {
+          __typename: 'ComponentSectionsUrbanStudyPart'
+          title?: string | null
+          text?: string | null
+          items?: Array<{
+            __typename?: 'ComponentBlocksUrbanStudyPartItem'
+            id: string
+            title?: string | null
+            media: {
+              __typename?: 'UploadFile'
+              documentId: string
+              url: string
+              name: string
+              ext?: string | null
+              size: number
+              createdAt?: any | null
+              updatedAt?: any | null
+            }
+          } | null> | null
+        }
+      | { __typename: 'Error' }
+      | null
+    > | null
     regulations: Array<{
       __typename?: 'Regulation'
       regNumber: string
@@ -22018,24 +22063,29 @@ export type UrbanStudyInventoryEntityFragment = {
     slug: string
     title: string
   } | null
-  urbanStudyParts?: Array<{
-    __typename?: 'ComponentSectionsUrbanStudyPart'
-    items?: Array<{
-      __typename?: 'ComponentBlocksUrbanStudyPartItem'
-      id: string
-      title?: string | null
-      media: {
-        __typename?: 'UploadFile'
-        documentId: string
-        url: string
-        name: string
-        ext?: string | null
-        size: number
-        createdAt?: any | null
-        updatedAt?: any | null
+  urbanStudyParts?: Array<
+    | { __typename: 'ComponentSectionsLinks' }
+    | {
+        __typename: 'ComponentSectionsUrbanStudyPart'
+        items?: Array<{
+          __typename?: 'ComponentBlocksUrbanStudyPartItem'
+          id: string
+          title?: string | null
+          media: {
+            __typename?: 'UploadFile'
+            documentId: string
+            url: string
+            name: string
+            ext?: string | null
+            size: number
+            createdAt?: any | null
+            updatedAt?: any | null
+          }
+        } | null> | null
       }
-    } | null> | null
-  } | null> | null
+    | { __typename: 'Error' }
+    | null
+  > | null
   regulations: Array<{
     __typename?: 'Regulation'
     documentId: string
@@ -22073,24 +22123,29 @@ export type UrbanStudiesInventoryQuery = {
       slug: string
       title: string
     } | null
-    urbanStudyParts?: Array<{
-      __typename?: 'ComponentSectionsUrbanStudyPart'
-      items?: Array<{
-        __typename?: 'ComponentBlocksUrbanStudyPartItem'
-        id: string
-        title?: string | null
-        media: {
-          __typename?: 'UploadFile'
-          documentId: string
-          url: string
-          name: string
-          ext?: string | null
-          size: number
-          createdAt?: any | null
-          updatedAt?: any | null
+    urbanStudyParts?: Array<
+      | { __typename: 'ComponentSectionsLinks' }
+      | {
+          __typename: 'ComponentSectionsUrbanStudyPart'
+          items?: Array<{
+            __typename?: 'ComponentBlocksUrbanStudyPartItem'
+            id: string
+            title?: string | null
+            media: {
+              __typename?: 'UploadFile'
+              documentId: string
+              url: string
+              name: string
+              ext?: string | null
+              size: number
+              createdAt?: any | null
+              updatedAt?: any | null
+            }
+          } | null> | null
         }
-      } | null> | null
-    } | null> | null
+      | { __typename: 'Error' }
+      | null
+    > | null
     regulations: Array<{
       __typename?: 'Regulation'
       documentId: string
@@ -24086,7 +24141,13 @@ export const UrbanStudyEntityFragmentDoc = gql`
     body
     approvalText
     urbanStudyParts {
-      ...UrbanStudyPart
+      __typename
+      ... on ComponentSectionsUrbanStudyPart {
+        ...UrbanStudyPart
+      }
+      ... on ComponentSectionsLinks {
+        ...LinksSection
+      }
     }
     regulations {
       ...RegulationEntity
@@ -24098,6 +24159,7 @@ export const UrbanStudyEntityFragmentDoc = gql`
   ${UrbanStudySlugEntityFragmentDoc}
   ${UrbanStudyCategoryEntityFragmentDoc}
   ${UrbanStudyPartFragmentDoc}
+  ${LinksSectionFragmentDoc}
   ${RegulationEntityFragmentDoc}
   ${CommonLinkFragmentDoc}
 `
@@ -24115,8 +24177,11 @@ export const UrbanStudyInventoryEntityFragmentDoc = gql`
       ...UrbanStudyStateEntity
     }
     urbanStudyParts {
-      items(pagination: { limit: -1 }) {
-        ...UrbanStudyPartItem
+      __typename
+      ... on ComponentSectionsUrbanStudyPart {
+        items(pagination: { limit: -1 }) {
+          ...UrbanStudyPartItem
+        }
       }
     }
     regulations(pagination: { limit: -1 }) {

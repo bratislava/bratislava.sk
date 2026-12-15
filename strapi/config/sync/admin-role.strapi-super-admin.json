@@ -2447,10 +2447,7 @@
           "body",
           "approvalText",
           "regulations",
-          "urbanStudyParts.title",
-          "urbanStudyParts.text",
-          "urbanStudyParts.items.title",
-          "urbanStudyParts.items.media",
+          "urbanStudyParts",
           "links.label",
           "links.page",
           "links.article",
@@ -2463,7 +2460,7 @@
       },
       "conditions": [],
       "actionParameters": {},
-      "documentId": "vl2lh8jhnv89vhp19yvczt1y",
+      "documentId": "va523bcck4e5kr8b498qqtai",
       "locale": null
     },
     {
@@ -2501,10 +2498,7 @@
           "body",
           "approvalText",
           "regulations",
-          "urbanStudyParts.title",
-          "urbanStudyParts.text",
-          "urbanStudyParts.items.title",
-          "urbanStudyParts.items.media",
+          "urbanStudyParts",
           "links.label",
           "links.page",
           "links.article",
@@ -2517,7 +2511,7 @@
       },
       "conditions": [],
       "actionParameters": {},
-      "documentId": "l09imnwfgh1vqqs4eel2qtih",
+      "documentId": "dla5jmw4flcxgyxbiuo1x1zb",
       "locale": null
     },
     {
@@ -2537,10 +2531,7 @@
           "body",
           "approvalText",
           "regulations",
-          "urbanStudyParts.title",
-          "urbanStudyParts.text",
-          "urbanStudyParts.items.title",
-          "urbanStudyParts.items.media",
+          "urbanStudyParts",
           "links.label",
           "links.page",
           "links.article",
@@ -2553,7 +2544,7 @@
       },
       "conditions": [],
       "actionParameters": {},
-      "documentId": "oxk7853da695hfbtebr5a42q",
+      "documentId": "lqeyv5d232km1ox79pkcojiw",
       "locale": null
     },
     {
@@ -2662,6 +2653,15 @@
       "conditions": [],
       "actionParameters": {},
       "documentId": "rnxsg090v4mhjx6s554p6xkn",
+      "locale": null
+    },
+    {
+      "action": "admin::debug-dump.read",
+      "subject": null,
+      "properties": {},
+      "conditions": [],
+      "actionParameters": {},
+      "documentId": "h1zvm7cdjjlw0nqeihhm81n0",
       "locale": null
     },
     {

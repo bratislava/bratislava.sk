@@ -463,7 +463,11 @@ const buildUrbanStudies = async (): Promise<InventoryEntry[]> => {
       modifiedAt: urbanStudy.updatedAt,
       // The parts only group the files on the page, so the inventory flattens them into one list.
       files: getBlockFiles(
-        urbanStudy.urbanStudyParts?.filter(isDefined).flatMap((part) => part.items ?? []),
+        urbanStudy.urbanStudyParts
+          ?.filter(isDefined)
+          .flatMap((part) =>
+            part.__typename === 'ComponentSectionsUrbanStudyPart' ? (part.items ?? []) : [],
+          ),
       ),
     }),
     'urban-study': getTypeData({
