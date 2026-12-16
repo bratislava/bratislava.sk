@@ -6,11 +6,11 @@ import { LanguageIcon } from '@/src/assets/material-icons'
 import CardBase from '@/src/components/cards/CardBase'
 import { CardTitleLevel } from '@/src/components/cards/getCardTitleLevel'
 import cn from '@/src/utils/cn'
+import { CommonLinkProps } from '@/src/utils/getLinkProps'
 
 export type LinkRowCardProps = {
-  title: string
+  linkProps: CommonLinkProps
   cardTitleLevel?: CardTitleLevel
-  linkHref: string
   metadata?: string[]
   className?: string
 }
@@ -20,15 +20,16 @@ export type LinkRowCardProps = {
  */
 
 const LinkRowCard = ({
-  title,
+  linkProps,
   cardTitleLevel = 'h3',
-  linkHref,
   metadata,
   className,
 }: LinkRowCardProps) => {
   const { t } = useTranslation()
 
   const titleId = useId()
+
+  const { children: title, ...restLinkProps } = linkProps
 
   return (
     <CardBase variant="no-border" className={cn('ring-inset', className)}>
@@ -73,7 +74,7 @@ const LinkRowCard = ({
         {/* Screen: desktop */}
         <Button
           variant="plain"
-          href={linkHref}
+          {...restLinkProps}
           aria-labelledby={titleId}
           stretched
           className="whitespace-nowrap max-lg:hidden"
@@ -83,7 +84,7 @@ const LinkRowCard = ({
         {/* Screen: mobile */}
         <Button
           variant="unstyled"
-          href={linkHref}
+          {...restLinkProps}
           aria-labelledby={titleId}
           stretched
           className="ml-auto p-1.5 lg:hidden"

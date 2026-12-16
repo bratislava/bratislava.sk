@@ -1,5 +1,4 @@
 import { Button, Typography } from '@bratislava/component-library'
-import { Trans } from 'next-i18next/pages'
 
 import {
   FacebookIcon,
@@ -14,6 +13,7 @@ import { useLocalizations } from '@/src/components/providers/LocalizationsProvid
 import { FooterColumnBlockFragment, FooterFragment } from '@/src/services/graphql'
 import { getLinkProps } from '@/src/utils/getLinkProps'
 import { isDefined } from '@/src/utils/isDefined'
+import { useTranslation } from '@/src/utils/useTranslation'
 
 export const FooterSocialLinks = ({
   facebookUrl,
@@ -68,16 +68,12 @@ export const FooterAccessibilityLink = ({ accessibilityPageLink }: FooterFragmen
   ) : null
 }
 
-export const FooterCopyright = ({ innovationsLink }: FooterFragment) => {
+export const FooterCopyright = () => {
+  const { t } = useTranslation()
+
   return (
     <Typography variant="p-small" className="lg:text-center">
-      <Trans
-        i18nKey="Footer.copyright"
-        components={{
-          innovations: <MLink variant="underlined" {...getLinkProps(innovationsLink)} />,
-        }}
-        values={{ year: new Date().getFullYear() }}
-      />
+      {t('Footer.copyright', { year: new Date().getFullYear() })}
     </Typography>
   )
 }

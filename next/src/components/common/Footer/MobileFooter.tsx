@@ -78,7 +78,7 @@ const MobileFooter = () => {
           <FooterAccessibilityLink {...footer} />
         </div>
         <HorizontalDivider />
-        <FooterCopyright {...footer} />
+        <FooterCopyright />
       </footer>
     </SectionContainer>
   )
