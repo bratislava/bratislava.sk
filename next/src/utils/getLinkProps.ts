@@ -15,6 +15,7 @@ import {
 export type CommonLinkProps = {
   children: ReactNode
   href: string
+  'aria-label'?: string
   target?: '_blank'
   analyticsProps?: LinkAnalyticsProps
 }
@@ -83,7 +84,6 @@ export const getLinkProps = (link: LinkFragment) => {
   if (strapiEntityLinkProps) {
     href = strapiEntityLinkProps.href
     label = strapiEntityLinkProps.label
-    ariaLabel = strapiEntityLinkProps.label
   } else if (url && !queryParams) {
     const isExternal = url.startsWith('http')
     href = url

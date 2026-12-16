@@ -28,17 +28,15 @@ const Links = ({ title, text, titleLevel, pageLinks, className }: LinksProps) =>
 
       <ul className="flex flex-col rounded-lg border py-2">
         {pageLinks?.filter(isDefined).map((pageLink, index) => {
-          const { children: linkTitle, href, analyticsProps } = getLinkProps(pageLink)
+          const linkProps = getLinkProps(pageLink)
 
           return (
             <Fragment key={index}>
               {index > 0 ? <HorizontalDivider asListItem className="mx-4 lg:mx-6" /> : null}
               <li className="w-full">
                 <LinkRowCard
-                  title={linkTitle}
-                  linkHref={href}
-                  analyticsProps={analyticsProps}
-                  metadata={[href]}
+                  linkProps={linkProps}
+                  metadata={[linkProps.href]}
                   className="px-4 lg:px-6"
                 />
               </li>
