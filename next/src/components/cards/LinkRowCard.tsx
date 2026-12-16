@@ -5,12 +5,14 @@ import { Fragment, useId } from 'react'
 import { LanguageIcon } from '@/src/assets/material-icons'
 import CardBase from '@/src/components/cards/CardBase'
 import { CardTitleLevel } from '@/src/components/cards/getCardTitleLevel'
+import { LinkAnalyticsProps } from '@/src/components/common/MLink/MLink'
 import cn from '@/src/utils/cn'
 
 export type LinkRowCardProps = {
   title: string
   cardTitleLevel?: CardTitleLevel
   linkHref: string
+  analyticsProps?: LinkAnalyticsProps
   metadata?: string[]
   className?: string
 }
@@ -23,6 +25,7 @@ const LinkRowCard = ({
   title,
   cardTitleLevel = 'h3',
   linkHref,
+  analyticsProps,
   metadata,
   className,
 }: LinkRowCardProps) => {
@@ -74,6 +77,7 @@ const LinkRowCard = ({
         <Button
           variant="plain"
           href={linkHref}
+          analyticsProps={analyticsProps}
           aria-labelledby={titleId}
           stretched
           className="whitespace-nowrap max-lg:hidden"
@@ -84,6 +88,7 @@ const LinkRowCard = ({
         <Button
           variant="unstyled"
           href={linkHref}
+          analyticsProps={analyticsProps}
           aria-labelledby={titleId}
           stretched
           className="ml-auto p-1.5 lg:hidden"

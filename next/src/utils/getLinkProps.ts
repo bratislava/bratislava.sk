@@ -69,8 +69,10 @@ export const getLinkProps = (link: LinkFragment) => {
   let ariaLabel: string | undefined
   let target: '_blank' | undefined
 
+  const url = link?.url?.trim()
+
   // To allow setting url query parameters from strapi we use the url field if it starts with '?'
-  const queryParams = link?.url?.startsWith('?') ? link.url : ''
+  const queryParams = url?.startsWith('?') ? url : ''
 
   if (!link) {
     return { children: label, href } // TODO?
@@ -82,10 +84,10 @@ export const getLinkProps = (link: LinkFragment) => {
     href = strapiEntityLinkProps.href
     label = strapiEntityLinkProps.label
     ariaLabel = strapiEntityLinkProps.label
-  } else if (link.url && !queryParams) {
-    const isExternal = link.url.startsWith('http')
-    href = link.url
-    label = link.label ?? link.url
+  } else if (url && !queryParams) {
+    const isExternal = url.startsWith('http')
+    href = url
+    label = link.label ?? url
     ariaLabel = isExternal ? `${label} - ${t ? t('getLinkProps.openInNewTab') : ''}` : undefined
     target = isExternal ? '_blank' : undefined
   }
