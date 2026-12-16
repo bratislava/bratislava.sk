@@ -65,7 +65,7 @@ const DesktopFooter = () => {
           </div>
         </div>
         <HorizontalDivider />
-        <FooterCopyright {...footer} />
+        <FooterCopyright />
       </footer>
     </SectionContainer>
   )
