@@ -16,8 +16,8 @@ const TabPanelRoadClosures = () => {
     <TabPanel id="RoadClosures" className="flex flex-col gap-14">
       <Iframe
         url={`https://static-pages.s3.bratislava.sk/closures-and-restrictions-map/index.html?lang=${locale}`}
-        iframeHeight="620px"
         allowGeolocation
+        className="h-155"
       />
 
       {tabs?.roadClosuresPageLink ? (

@@ -1,6 +1,7 @@
 import { Typography } from '@bratislava/component-library'
 import slugify from '@sindresorhus/slugify'
 import { parseAsString, useQueryState } from 'nuqs'
+import { CSSProperties } from 'react'
 import { Key, Tab, TabList, TabPanel, Tabs } from 'react-aria-components'
 
 import HorizontalDivider from '@/src/components/common/Divider/HorizontalDivider'
@@ -55,6 +56,7 @@ const IframeTabsSection = ({ section }: Props) => {
             selectedKey={selectedTab?.slug}
             onSelectionChange={handleSelectionChange}
             className="flex flex-col gap-4 lg:gap-6"
+            style={{ '--iframe-height': resolvedIframeHeight } as CSSProperties}
           >
             <TabList
               aria-label={t('IframeTabsSection.tabList.aria')}
@@ -91,10 +93,10 @@ const IframeTabsSection = ({ section }: Props) => {
                 <HorizontalDivider />
                 <Iframe
                   url={tab.url}
-                  iframeHeight={resolvedIframeHeight}
                   iframeTitle={tab.iframeTitle}
                   hasBorder={false}
                   allowGeolocation={tab.allowGeolocation}
+                  className="h-(--iframe-height)"
                 />
               </TabPanel>
             ))}
