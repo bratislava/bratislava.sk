@@ -45,6 +45,22 @@
     },
     {
       "action": "plugin::content-manager.explorer.read",
+      "subject": "admin::audit-log",
+      "properties": {
+        "fields": [
+          "action",
+          "date",
+          "user",
+          "payload"
+        ]
+      },
+      "conditions": [],
+      "actionParameters": {},
+      "documentId": "yy9vko34bp4px8nmwcbwqc8i",
+      "locale": null
+    },
+    {
+      "action": "plugin::content-manager.explorer.read",
       "subject": "admin::permission",
       "properties": {
         "fields": [
@@ -2665,6 +2681,15 @@
       "locale": null
     },
     {
+      "action": "admin::debug-dump.read",
+      "subject": null,
+      "properties": {},
+      "conditions": [],
+      "actionParameters": {},
+      "documentId": "s6ew9ezck41tqahh5mkx0te6",
+      "locale": null
+    },
+    {
       "action": "admin::marketplace.read",
       "subject": null,
       "properties": {},
@@ -2899,12 +2924,17 @@
           "scheduledAt",
           "timezone",
           "status",
+          "releaseCondition",
+          "totalPublishedEntries",
+          "totalUnpublishedEntries",
+          "totalSkippedEntries",
+          "failureReason",
           "actions"
         ]
       },
       "conditions": [],
       "actionParameters": {},
-      "documentId": "c7f9xqtu5yvizvufgfgujdo1",
+      "documentId": "yrep21m0347spn6mq49ac0gg",
       "locale": null
     },
     {
@@ -2916,12 +2946,14 @@
           "contentType",
           "entryDocumentId",
           "release",
-          "isEntryValid"
+          "isEntryValid",
+          "outcome",
+          "reason"
         ]
       },
       "conditions": [],
       "actionParameters": {},
-      "documentId": "omqigeap6p1ta1y7nznrfq5u",
+      "documentId": "l2p7xnk3y1b377he92p5tutv",
       "locale": null
     },
     {

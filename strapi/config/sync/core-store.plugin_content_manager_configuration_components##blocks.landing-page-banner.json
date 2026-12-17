@@ -62,20 +62,6 @@
           "sortable": false
         }
       },
-      "bannerVariant": {
-        "edit": {
-          "label": "Typ banneru",
-          "description": "",
-          "placeholder": "",
-          "visible": true,
-          "editable": true
-        },
-        "list": {
-          "label": "bannerVariant",
-          "searchable": true,
-          "sortable": true
-        }
-      },
       "variant": {
         "edit": {
           "label": "Farba",
@@ -110,8 +96,7 @@
           "description": "",
           "placeholder": "",
           "visible": true,
-          "editable": true,
-          "mainField": "label"
+          "editable": true
         },
         "list": {
           "label": "primaryLink",
@@ -125,8 +110,7 @@
           "description": "",
           "placeholder": "",
           "visible": true,
-          "editable": true,
-          "mainField": "label"
+          "editable": true
         },
         "list": {
           "label": "secondaryLink",
@@ -140,8 +124,7 @@
           "description": "",
           "placeholder": "",
           "visible": true,
-          "editable": true,
-          "mainField": "label"
+          "editable": true
         },
         "list": {
           "label": "tertiaryLink",
@@ -159,14 +142,16 @@
       }
     },
     "layouts": {
+      "list": [
+        "id",
+        "title",
+        "content",
+        "primaryLink"
+      ],
       "edit": [
         [
           {
             "name": "title",
-            "size": 6
-          },
-          {
-            "name": "bannerVariant",
             "size": 6
           }
         ],
@@ -208,12 +193,6 @@
             "size": 12
           }
         ]
-      ],
-      "list": [
-        "id",
-        "title",
-        "content",
-        "primaryLink"
       ]
     },
     "uid": "blocks.landing-page-banner",

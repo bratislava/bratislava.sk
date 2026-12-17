@@ -40,8 +40,7 @@
           "description": "",
           "placeholder": "",
           "visible": true,
-          "editable": true,
-          "mainField": "title"
+          "editable": true
         },
         "list": {
           "label": "banner",
@@ -69,8 +68,7 @@
           "description": "",
           "placeholder": "",
           "visible": true,
-          "editable": true,
-          "mainField": "label"
+          "editable": true
         },
         "list": {
           "label": "cardLinks",
@@ -102,6 +100,12 @@
       }
     },
     "layouts": {
+      "list": [
+        "id",
+        "banner",
+        "cardLinks",
+        "variant"
+      ],
       "edit": [
         [
           {
@@ -133,12 +137,6 @@
             "size": 6
           }
         ]
-      ],
-      "list": [
-        "id",
-        "banner",
-        "cardLinks",
-        "variant"
       ]
     },
     "uid": "sections.landing-page",
