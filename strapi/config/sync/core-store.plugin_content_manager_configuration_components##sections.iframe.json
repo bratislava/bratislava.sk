@@ -91,6 +91,20 @@
           "sortable": true
         }
       },
+      "iframeHeightMobile": {
+        "edit": {
+          "label": "Výška iframu na mobile",
+          "description": "Napr. 500px. Ak je pole prázdne, použije sa rovnaká výška ako na desktope.",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "iframeHeightMobile",
+          "searchable": true,
+          "sortable": true
+        }
+      },
       "hasBorder": {
         "edit": {
           "label": "Zobraziť orámovanie (border)",
@@ -117,6 +131,20 @@
           "label": "allowGeolocation",
           "searchable": true,
           "sortable": true
+        }
+      },
+      "dataset": {
+        "edit": {
+          "label": "Dataset",
+          "description": "Odkaz na dataset, z ktorého iframe vychádza.",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "dataset",
+          "searchable": false,
+          "sortable": false
         }
       },
       "titleLevel": {
@@ -166,6 +194,10 @@
           {
             "name": "iframeHeight",
             "size": 6
+          },
+          {
+            "name": "iframeHeightMobile",
+            "size": 6
           }
         ],
         [
@@ -184,6 +216,12 @@
           {
             "name": "allowGeolocation",
             "size": 6
+          }
+        ],
+        [
+          {
+            "name": "dataset",
+            "size": 12
           }
         ],
         [

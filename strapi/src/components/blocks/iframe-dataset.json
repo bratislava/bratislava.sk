@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_blocks_iframe_datasets",
+  "info": {
+    "displayName": "iframeDataset"
+  },
+  "options": {},
+  "attributes": {
+    "url": {
+      "type": "text",
+      "required": true
+    }
+  },
+  "config": {}
+}

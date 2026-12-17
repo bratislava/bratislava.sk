@@ -1067,6 +1067,24 @@ export type ComponentBlocksIframe = {
   url: Scalars['String']['output']
 }
 
+export type ComponentBlocksIframeDataset = {
+  __typename?: 'ComponentBlocksIframeDataset'
+  id: Scalars['ID']['output']
+  url: Scalars['String']['output']
+}
+
+export type ComponentBlocksIframeDatasetFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentBlocksIframeDatasetFiltersInput>>>
+  not?: InputMaybe<ComponentBlocksIframeDatasetFiltersInput>
+  or?: InputMaybe<Array<InputMaybe<ComponentBlocksIframeDatasetFiltersInput>>>
+  url?: InputMaybe<StringFilterInput>
+}
+
+export type ComponentBlocksIframeDatasetInput = {
+  id?: InputMaybe<Scalars['ID']['input']>
+  url?: InputMaybe<Scalars['String']['input']>
+}
+
 export type ComponentBlocksIframeFiltersInput = {
   allowGeolocation?: InputMaybe<BooleanFilterInput>
   and?: InputMaybe<Array<InputMaybe<ComponentBlocksIframeFiltersInput>>>
@@ -2586,9 +2604,11 @@ export type ComponentSectionsHomepageTabsInput = {
 export type ComponentSectionsIframe = {
   __typename?: 'ComponentSectionsIframe'
   allowGeolocation?: Maybe<Scalars['Boolean']['output']>
+  dataset?: Maybe<ComponentBlocksIframeDataset>
   hasBorder?: Maybe<Scalars['Boolean']['output']>
   id: Scalars['ID']['output']
   iframeHeight: Scalars['String']['output']
+  iframeHeightMobile?: Maybe<Scalars['String']['output']>
   iframeTitle?: Maybe<Scalars['String']['output']>
   text?: Maybe<Scalars['String']['output']>
   title?: Maybe<Scalars['String']['output']>
@@ -2599,8 +2619,10 @@ export type ComponentSectionsIframe = {
 export type ComponentSectionsIframeFiltersInput = {
   allowGeolocation?: InputMaybe<BooleanFilterInput>
   and?: InputMaybe<Array<InputMaybe<ComponentSectionsIframeFiltersInput>>>
+  dataset?: InputMaybe<ComponentBlocksIframeDatasetFiltersInput>
   hasBorder?: InputMaybe<BooleanFilterInput>
   iframeHeight?: InputMaybe<StringFilterInput>
+  iframeHeightMobile?: InputMaybe<StringFilterInput>
   iframeTitle?: InputMaybe<StringFilterInput>
   not?: InputMaybe<ComponentSectionsIframeFiltersInput>
   or?: InputMaybe<Array<InputMaybe<ComponentSectionsIframeFiltersInput>>>
@@ -2612,9 +2634,11 @@ export type ComponentSectionsIframeFiltersInput = {
 
 export type ComponentSectionsIframeInput = {
   allowGeolocation?: InputMaybe<Scalars['Boolean']['input']>
+  dataset?: InputMaybe<ComponentBlocksIframeDatasetInput>
   hasBorder?: InputMaybe<Scalars['Boolean']['input']>
   id?: InputMaybe<Scalars['ID']['input']>
   iframeHeight?: InputMaybe<Scalars['String']['input']>
+  iframeHeightMobile?: InputMaybe<Scalars['String']['input']>
   iframeTitle?: InputMaybe<Scalars['String']['input']>
   text?: InputMaybe<Scalars['String']['input']>
   title?: InputMaybe<Scalars['String']['input']>
@@ -4256,6 +4280,7 @@ export type GenericMorph =
   | ComponentBlocksFooterColumn
   | ComponentBlocksHomepageHighlightsItem
   | ComponentBlocksIframe
+  | ComponentBlocksIframeDataset
   | ComponentBlocksInBa
   | ComponentBlocksLandingPageBanner
   | ComponentBlocksNumbersOverviewItem
@@ -12715,9 +12740,11 @@ export type PageEntityFragment = {
         url: string
         iframeTitle?: string | null
         iframeHeight: string
+        iframeHeightMobile?: string | null
         hasBorder?: boolean | null
         allowGeolocation?: boolean | null
         titleLevelIframeSection?: Enum_Componentsectionsiframe_Titlelevel | null
+        dataset?: { __typename?: 'ComponentBlocksIframeDataset'; url: string } | null
       }
     | {
         __typename: 'ComponentSectionsIframeTabs'
@@ -14477,9 +14504,11 @@ export type PageByPathQuery = {
           url: string
           iframeTitle?: string | null
           iframeHeight: string
+          iframeHeightMobile?: string | null
           hasBorder?: boolean | null
           allowGeolocation?: boolean | null
           titleLevelIframeSection?: Enum_Componentsectionsiframe_Titlelevel | null
+          dataset?: { __typename?: 'ComponentBlocksIframeDataset'; url: string } | null
         }
       | {
           __typename: 'ComponentSectionsIframeTabs'
@@ -16249,9 +16278,11 @@ export type Dev_AllPagesQuery = {
           url: string
           iframeTitle?: string | null
           iframeHeight: string
+          iframeHeightMobile?: string | null
           hasBorder?: boolean | null
           allowGeolocation?: boolean | null
           titleLevelIframeSection?: Enum_Componentsectionsiframe_Titlelevel | null
+          dataset?: { __typename?: 'ComponentBlocksIframeDataset'; url: string } | null
         }
       | {
           __typename: 'ComponentSectionsIframeTabs'
@@ -18240,9 +18271,11 @@ export type IframeSectionFragment = {
   url: string
   iframeTitle?: string | null
   iframeHeight: string
+  iframeHeightMobile?: string | null
   hasBorder?: boolean | null
   allowGeolocation?: boolean | null
   titleLevelIframeSection?: Enum_Componentsectionsiframe_Titlelevel | null
+  dataset?: { __typename?: 'ComponentBlocksIframeDataset'; url: string } | null
 }
 
 export type FileBlockFragment = {
@@ -20587,9 +20620,11 @@ type Sections_ComponentSectionsIframe_Fragment = {
   url: string
   iframeTitle?: string | null
   iframeHeight: string
+  iframeHeightMobile?: string | null
   hasBorder?: boolean | null
   allowGeolocation?: boolean | null
   titleLevelIframeSection?: Enum_Componentsectionsiframe_Titlelevel | null
+  dataset?: { __typename?: 'ComponentBlocksIframeDataset'; url: string } | null
 }
 
 type Sections_ComponentSectionsIframeTabs_Fragment = {
@@ -22930,8 +22965,12 @@ export const IframeSectionFragmentDoc = gql`
     url
     iframeTitle
     iframeHeight
+    iframeHeightMobile
     hasBorder
     allowGeolocation
+    dataset {
+      url
+    }
     titleLevelIframeSection: titleLevel
   }
 `

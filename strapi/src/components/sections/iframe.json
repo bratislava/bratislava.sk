@@ -25,6 +25,9 @@
       "default": "600px",
       "required": true
     },
+    "iframeHeightMobile": {
+      "type": "string"
+    },
     "hasBorder": {
       "type": "boolean",
       "default": true
@@ -32,6 +35,11 @@
     "allowGeolocation": {
       "type": "boolean",
       "default": false
+    },
+    "dataset": {
+      "type": "component",
+      "component": "blocks.iframe-dataset",
+      "repeatable": false
     },
     "titleLevel": {
       "type": "enumeration",

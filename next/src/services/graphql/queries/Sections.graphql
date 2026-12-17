@@ -90,8 +90,12 @@ fragment IframeSection on ComponentSectionsIframe {
   url
   iframeTitle
   iframeHeight
+  iframeHeightMobile
   hasBorder
   allowGeolocation
+  dataset {
+    url
+  }
   titleLevelIframeSection: titleLevel
 }
 

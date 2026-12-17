@@ -223,6 +223,16 @@ export interface BlocksIframe extends Struct.ComponentSchema {
   }
 }
 
+export interface BlocksIframeDataset extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_iframe_datasets'
+  info: {
+    displayName: 'iframeDataset'
+  }
+  attributes: {
+    url: Schema.Attribute.Text & Schema.Attribute.Required
+  }
+}
+
 export interface BlocksInBa extends Struct.ComponentSchema {
   collectionName: 'components_blocks_in_bas'
   info: {
@@ -985,10 +995,12 @@ export interface SectionsIframe extends Struct.ComponentSchema {
   }
   attributes: {
     allowGeolocation: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>
+    dataset: Schema.Attribute.Component<'blocks.iframe-dataset', false>
     hasBorder: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>
     iframeHeight: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'600px'>
+    iframeHeightMobile: Schema.Attribute.String
     iframeTitle: Schema.Attribute.String
     text: Schema.Attribute.Text
     title: Schema.Attribute.String
@@ -1443,6 +1455,7 @@ declare module '@strapi/strapi' {
       'blocks.footer-column': BlocksFooterColumn
       'blocks.homepage-highlights-item': BlocksHomepageHighlightsItem
       'blocks.iframe': BlocksIframe
+      'blocks.iframe-dataset': BlocksIframeDataset
       'blocks.in-ba': BlocksInBa
       'blocks.landing-page-banner': BlocksLandingPageBanner
       'blocks.numbers-overview-item': BlocksNumbersOverviewItem
