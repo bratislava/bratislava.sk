@@ -48,7 +48,13 @@ fragment UrbanStudyEntity on UrbanStudy {
   body
   approvalText
   urbanStudyParts {
-    ...UrbanStudyPart
+    __typename
+    ... on ComponentSectionsUrbanStudyPart {
+      ...UrbanStudyPart
+    }
+    ... on ComponentSectionsLinks {
+      ...LinksSection
+    }
   }
   regulations {
     ...RegulationEntity
@@ -93,8 +99,11 @@ fragment UrbanStudyInventoryEntity on UrbanStudy {
     ...UrbanStudyStateEntity
   }
   urbanStudyParts {
-    items(pagination: { limit: -1 }) {
-      ...UrbanStudyPartItem
+    __typename
+    ... on ComponentSectionsUrbanStudyPart {
+      items(pagination: { limit: -1 }) {
+        ...UrbanStudyPartItem
+      }
     }
   }
   regulations(pagination: { limit: -1 }) {

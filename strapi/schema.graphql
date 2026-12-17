@@ -5068,7 +5068,7 @@ type UrbanStudy {
   title: String!
   updatedAt: DateTime
   urbanStudyCategory: UrbanStudyCategory
-  urbanStudyParts(filters: ComponentSectionsUrbanStudyPartFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentSectionsUrbanStudyPart]
+  urbanStudyParts: [UrbanStudyUrbanStudyPartsDynamicZone]
   urbanStudyState: UrbanStudyState
   year: String
 }
@@ -5156,7 +5156,6 @@ input UrbanStudyFiltersInput {
   title: StringFilterInput
   updatedAt: DateTimeFilterInput
   urbanStudyCategory: UrbanStudyCategoryFiltersInput
-  urbanStudyParts: ComponentSectionsUrbanStudyPartFiltersInput
   urbanStudyState: UrbanStudyStateFiltersInput
   year: StringFilterInput
 }
@@ -5175,7 +5174,7 @@ input UrbanStudyInput {
   slug: String
   title: String
   urbanStudyCategory: ID
-  urbanStudyParts: [ComponentSectionsUrbanStudyPartInput]
+  urbanStudyParts: [UrbanStudyUrbanStudyPartsDynamicZoneInput!]
   urbanStudyState: ID
   year: String
 }
@@ -5233,6 +5232,10 @@ input UrbanStudyStateInput {
 type UrbanStudyStateRelationResponseCollection {
   nodes: [UrbanStudyState!]!
 }
+
+union UrbanStudyUrbanStudyPartsDynamicZone = ComponentSectionsLinks | ComponentSectionsUrbanStudyPart | Error
+
+scalar UrbanStudyUrbanStudyPartsDynamicZoneInput
 
 type UsersPermissionsCreateRolePayload {
   ok: Boolean!

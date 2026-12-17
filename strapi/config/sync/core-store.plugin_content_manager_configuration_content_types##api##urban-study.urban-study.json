@@ -354,13 +354,19 @@
         ],
         [
           {
-            "name": "urbanStudyParts",
+            "name": "regulations",
             "size": 12
           }
         ],
         [
           {
-            "name": "regulations",
+            "name": "completionDate",
+            "size": 4
+          }
+        ],
+        [
+          {
+            "name": "urbanStudyParts",
             "size": 12
           }
         ],
@@ -371,13 +377,7 @@
           }
         ]
       ],
-      "list": [
-        "id",
-        "title",
-        "slug",
-        "year",
-        "updatedAt"
-      ]
+      "list": ["id", "title", "slug", "fullTitle"]
     },
     "uid": "api::urban-study.urban-study"
   },
