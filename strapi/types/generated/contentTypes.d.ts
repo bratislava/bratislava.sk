@@ -1566,7 +1566,7 @@ export interface ApiUrbanStudyUrbanStudy extends Struct.CollectionTypeSchema {
     >
     urbanStudyParts: Schema.Attribute.Component<'sections.urban-study-part', true>
     urbanStudyState: Schema.Attribute.Relation<
-      'oneToOne',
+      'manyToOne',
       'api::urban-study-state.urban-study-state'
     >
     year: Schema.Attribute.String
