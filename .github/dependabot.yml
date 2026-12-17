@@ -13,6 +13,16 @@ updates:
     rebase-strategy: 'disabled'
     ignore:
       - dependency-name: "tar" # Blocked by Strapi transitive dependency - remove after Strapi upgrade
+    # @strapi/* packages are pinned to one exact version and must be bumped together
+    groups:
+      strapi:
+        applies-to: version-updates
+        patterns:
+          - '@strapi/*'
+      strapi-security:
+        applies-to: security-updates
+        patterns:
+          - '@strapi/*'
 
   - package-ecosystem: 'npm' # See documentation for possible values
     directory: '/next' # Location of package manifests
