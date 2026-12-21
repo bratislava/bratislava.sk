@@ -108,13 +108,13 @@ export default {
   },
   bootstrap(app: StrapiApp) {
     app.addMenuLink({
-      to: '/plugins/pages-by-component',
+      to: '/plugins/sections-lookup',
       icon: Eye,
       intlLabel: {
-        id: 'pages-by-component.title',
-        defaultMessage: 'Pages by Component',
+        id: 'sections-lookup.title',
+        defaultMessage: 'Vyhľadávanie v sekciách',
       },
-      Component: () => import('./pages/PagesByComponent'),
+      Component: () => import('./pages/SectionsLookup'),
       permissions: [],
     })
   },

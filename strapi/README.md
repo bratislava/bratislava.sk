@@ -126,6 +126,6 @@ Fixes repeatable component / dynamic zone ordering in GraphQL responses. The Gra
 npx patch-package @strapi/database
 ```
 
-## Pages by Component
+## Sections lookup
 
-We add a custom admin page `PagesByComponent.tsx` that lists which pages use which section components. This feature uses a custom api route defined in `api/pages-by-component`.
+A custom admin page (left menu, eye icon), [SectionsLookup.tsx](src/admin/pages/SectionsLookup.tsx), lists all entries that use a chosen component in any of their dynamic zones, with links to the content manager and to the frontend.

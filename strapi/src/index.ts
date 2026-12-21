@@ -4,6 +4,7 @@ import { Core } from '@strapi/strapi'
 import { registerDocumentServiceMiddlewares } from './customizations/document-service-middlewares'
 import { bootstrapRevalidateWebhook } from './customizations/bootstrap-revalidate-webhook'
 import { customRbacConditions } from './customizations/custom-rbac-conditions'
+import { registerSectionsLookupRoutes } from './sections-lookup'
 
 export default {
   /**
@@ -26,6 +27,9 @@ export default {
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     console.log('Bootstrap function started')
+
+    // Admin routes for the "Sections lookup" admin page, see src/sections-lookup
+    registerSectionsLookupRoutes(strapi)
 
     bootstrapRevalidateWebhook({ strapi })
 
