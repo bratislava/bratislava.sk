@@ -1,4 +1,6 @@
 /* eslint-disable no-console */
+import { createHash, timingSafeEqual } from 'node:crypto'
+
 import type { NextApiRequest, NextApiResponse } from 'next'
 
 type Response = { revalidated: boolean } | { message: string } | string
@@ -6,9 +8,15 @@ type RequestPayload =
   | { model: 'page'; entry: { path: string; locale: string } }
   | { model: 'article' | 'inba-release'; entry: { slug: string; locale: string } }
 
+const safeEqual = (a: unknown, b: string | undefined) => {
+  if (typeof a !== 'string' || !b) return false
+
+  return timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest())
+}
+
 const handler = async (req: NextApiRequest, res: NextApiResponse<Response>) => {
   // Check for secret to confirm this is a valid request, NEXT secret is getting from Strapi env variable
-  if (req.query.secret !== process.env.REVALIDATE_SECRET_TOKEN) {
+  if (!safeEqual(req.query.secret, process.env.REVALIDATE_SECRET_TOKEN)) {
     res.status(401).json({ message: 'Invalid token' })
 
     return
