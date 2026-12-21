@@ -19,6 +19,7 @@
     "ts:generate-types": "strapi ts:generate-types"
   },
   "dependencies": {
+    "@iframe-resizer/react": "5.5.9",
     "@strapi/admin": "5.60.0",
     "@strapi/plugin-graphql": "5.60.0",
     "@strapi/plugin-users-permissions": "5.60.0",

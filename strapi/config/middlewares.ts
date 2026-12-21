@@ -7,6 +7,7 @@ export default ({ env }) => [
       contentSecurityPolicy: {
         directives: {
           'connect-src': ["'self'", 'https:'],
+          'frame-src': ["'self'", 'https://plausible.io'],
           'img-src': [
             "'self'",
             'data:',

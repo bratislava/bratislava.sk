@@ -111,7 +111,8 @@ resources are named `<cluster>/<service>/<ENV_VAR_NAME>` and sync into that serv
 - `bratislava-next`: `MSAL_CLIENT_SECRET`, `STARZ_ECOMAIL_API_KEY`, `NALGOO_API_KEY`,
   `CONTENT_INVENTORY_API_KEY`, `GINIS_USERNAME`, `GINIS_PASSWORD`, `REVALIDATE_SECRET_TOKEN`
 - `bratislava-strapi`: `APP_KEYS`, `ADMIN_JWT_SECRET`, `API_TOKEN_SALT`, `JWT_SECRET`,
-  `MAILGUN_API_KEY`, `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY`, `REVALIDATE_SECRET_TOKEN`
+  `MAILGUN_API_KEY`, `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY`, `REVALIDATE_SECRET_TOKEN`,
+  `PLAUSIBLE_SHARED_LINK_AUTH_PARAM`
 - `bratislava-strapi-meilisearch`: `MEILI_MASTER_KEY`
 
 Every secret belongs to exactly one service — a value both services need (here

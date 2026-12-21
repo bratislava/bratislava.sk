@@ -1,5 +1,5 @@
 import type { StrapiApp } from '@strapi/strapi/admin'
-import { Eye, OneToMany } from '@strapi/icons'
+import { ChartPie, Eye, OneToMany } from '@strapi/icons'
 
 export default {
   config: {
@@ -125,6 +125,16 @@ export default {
         defaultMessage: 'Strom stránok',
       },
       Component: () => import('./pages/PageTree'),
+      permissions: [],
+    })
+    app.addMenuLink({
+      to: '/plugins/analytics',
+      icon: ChartPie,
+      intlLabel: {
+        id: 'analytics.title',
+        defaultMessage: 'Analytika',
+      },
+      Component: () => import('./pages/Analytics'),
       permissions: [],
     })
   },

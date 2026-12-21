@@ -6,6 +6,7 @@ import { bootstrapRevalidateWebhook } from './customizations/bootstrap-revalidat
 import { customRbacConditions } from './customizations/custom-rbac-conditions'
 import { registerSectionsLookupRoutes } from './sections-lookup'
 import { registerPageTreeRoutes } from './page-tree'
+import { registerAnalyticsRoutes } from './analytics'
 
 export default {
   /**
@@ -33,6 +34,8 @@ export default {
     registerSectionsLookupRoutes(strapi)
     // Admin routes for the "Page tree" admin page, see src/page-tree
     registerPageTreeRoutes(strapi)
+    // Admin routes for the "Analytics" admin page, see src/analytics
+    registerAnalyticsRoutes(strapi)
 
     bootstrapRevalidateWebhook({ strapi })
 
