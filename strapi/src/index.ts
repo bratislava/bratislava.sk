@@ -5,6 +5,7 @@ import { registerDocumentServiceMiddlewares } from './customizations/document-se
 import { bootstrapRevalidateWebhook } from './customizations/bootstrap-revalidate-webhook'
 import { customRbacConditions } from './customizations/custom-rbac-conditions'
 import { registerSectionsLookupRoutes } from './sections-lookup'
+import { registerPageTreeRoutes } from './page-tree'
 
 export default {
   /**
@@ -30,6 +31,8 @@ export default {
 
     // Admin routes for the "Sections lookup" admin page, see src/sections-lookup
     registerSectionsLookupRoutes(strapi)
+    // Admin routes for the "Page tree" admin page, see src/page-tree
+    registerPageTreeRoutes(strapi)
 
     bootstrapRevalidateWebhook({ strapi })
 

@@ -1,5 +1,5 @@
 import type { StrapiApp } from '@strapi/strapi/admin'
-import { Eye } from '@strapi/icons'
+import { Eye, OneToMany } from '@strapi/icons'
 
 export default {
   config: {
@@ -115,6 +115,16 @@ export default {
         defaultMessage: 'Vyhľadávanie v sekciách',
       },
       Component: () => import('./pages/SectionsLookup'),
+      permissions: [],
+    })
+    app.addMenuLink({
+      to: '/plugins/page-tree',
+      icon: OneToMany,
+      intlLabel: {
+        id: 'page-tree.title',
+        defaultMessage: 'Strom stránok',
+      },
+      Component: () => import('./pages/PageTree'),
       permissions: [],
     })
   },

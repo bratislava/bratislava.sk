@@ -129,3 +129,7 @@ npx patch-package @strapi/database
 ## Sections lookup
 
 A custom admin page (left menu, eye icon), [SectionsLookup.tsx](src/admin/pages/SectionsLookup.tsx), lists all entries that use a chosen component in any of their dynamic zones, with links to the content manager and to the frontend.
+
+## Page tree
+
+A custom admin page, [PageTree.tsx](src/admin/pages/PageTree.tsx), shows a view-only tree of pages built from the `parentPage` relation, per locale. A page can be found by its title or path, which expands the tree to it and highlights it. Pages whose parent pages form a cycle are listed separately. The whole tree can be copied as a table or downloaded as CSV.
