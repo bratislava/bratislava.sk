@@ -29,7 +29,7 @@ const StarzLogo = ({ linkProps, variant, className }: StarzLogoProps) => {
     >
       {href ? (
         // eslint-disable-next-line @typescript-eslint/no-base-to-string
-        <MLink href={href} aria-label={ariaLabel?.toString()} {...restLinkProps} stretched>
+        <MLink href={href} {...restLinkProps} aria-label={ariaLabel?.toString()} stretched>
           <StarzLogoSvg className="size-full" />
         </MLink>
       ) : (

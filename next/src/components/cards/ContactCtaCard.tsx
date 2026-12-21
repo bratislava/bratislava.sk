@@ -10,6 +10,7 @@ import {
   ContactPersonCardBlockFragment,
 } from '@/src/services/graphql'
 import cn from '@/src/utils/cn'
+import { getLinkProps } from '@/src/utils/getLinkProps'
 import { useTranslation } from '@/src/utils/useTranslation'
 
 export enum ContactCtaCardType {
@@ -219,9 +220,10 @@ const ContactCtaCard = ({ className, contact }: ContactCtaCardProps) => {
         </Typography>
         {data.displayComponent ||
           (data.link ? (
-            <MLink href={data.link} variant="underlined">
-              {data.displayValue}
-            </MLink>
+            <MLink
+              variant="underlined"
+              {...getLinkProps({ label: data.displayValue, url: data.link })}
+            />
           ) : (
             <Typography variant="p-small">{data.displayValue}</Typography>
           ))}

@@ -56,10 +56,10 @@ const NavMenuLink = ({ variant, subtext, ariaLabel, ...restLinkProps }: NavMenuL
             variant="link"
             // flex-row-reverse used to have the icon on the left side
             className="flex-row-reverse"
+            {...restLinkProps}
             aria-label={t('NavMenuLink.aria.goToCategory', {
               category: restLinkProps.children,
             })}
-            {...restLinkProps}
           >
             {t('NavMenuLink.goToCategory')}
           </Button>
