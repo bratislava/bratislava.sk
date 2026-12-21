@@ -28,8 +28,9 @@
     },
     "urbanStudyState": {
       "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::urban-study-state.urban-study-state"
+      "relation": "manyToOne",
+      "target": "api::urban-study-state.urban-study-state",
+      "inversedBy": "urbanStudies"
     },
     "urbanStudyCategory": {
       "type": "relation",
