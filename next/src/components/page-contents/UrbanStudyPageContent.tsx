@@ -149,6 +149,23 @@ const UrbanStudyPageContent = ({ urbanStudy }: Props) => {
             ) : null}
 
             {filteredParts.map((part, partIndex) => {
+              if (part.__typename === 'ComponentSectionsLinks') {
+                return (
+                  <Links
+                    // eslint-disable-next-line react/no-array-index-key
+                    key={partIndex}
+                    title={part.title}
+                    text={part.text}
+                    titleLevel={part.titleLevelLinksSection}
+                    pageLinks={part.pageLinks}
+                  />
+                )
+              }
+
+              if (part.__typename !== 'ComponentSectionsUrbanStudyPart') {
+                return null
+              }
+
               const partItems = part.items?.filter(isDefined) ?? []
 
               return (

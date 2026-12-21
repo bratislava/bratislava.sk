@@ -99,13 +99,8 @@
       "action": "plugin::content-manager.explorer.create",
       "subject": "api::alert.alert",
       "properties": {
-        "fields": [
-          "text"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["text"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -116,10 +111,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::alert.alert",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -130,10 +122,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::alert.alert",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -144,13 +133,8 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::alert.alert",
       "properties": {
-        "fields": [
-          "text"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["text"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -161,13 +145,8 @@
       "action": "plugin::content-manager.explorer.update",
       "subject": "api::alert.alert",
       "properties": {
-        "fields": [
-          "text"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["text"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -178,15 +157,8 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::article-category.article-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "articles"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "slug", "articles"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -213,10 +185,7 @@
           "adminGroups",
           "inbaRelease"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -227,10 +196,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::article.article",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -241,10 +207,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::article.article",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -271,10 +234,7 @@
           "adminGroups",
           "inbaRelease"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -301,10 +261,7 @@
           "adminGroups",
           "inbaRelease"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -315,11 +272,7 @@
       "action": "plugin::content-manager.explorer.create",
       "subject": "api::asset-category.asset-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "assets"
-        ]
+        "fields": ["title", "slug", "assets"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -348,11 +301,7 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::asset-category.asset-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "assets"
-        ]
+        "fields": ["title", "slug", "assets"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -363,11 +312,7 @@
       "action": "plugin::content-manager.explorer.update",
       "subject": "api::asset-category.asset-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "assets"
-        ]
+        "fields": ["title", "slug", "assets"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -453,15 +398,8 @@
       "action": "plugin::content-manager.explorer.create",
       "subject": "api::faq-category.faq-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "faqs"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "slug", "faqs"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -472,10 +410,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::faq-category.faq-category",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -486,10 +421,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::faq-category.faq-category",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -500,15 +432,8 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::faq-category.faq-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "faqs"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "slug", "faqs"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -519,15 +444,8 @@
       "action": "plugin::content-manager.explorer.update",
       "subject": "api::faq-category.faq-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "faqs"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "slug", "faqs"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -538,16 +456,8 @@
       "action": "plugin::content-manager.explorer.create",
       "subject": "api::faq.faq",
       "properties": {
-        "fields": [
-          "title",
-          "body",
-          "faqCategory",
-          "adminGroups"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "body", "faqCategory", "adminGroups"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -558,10 +468,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::faq.faq",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -572,10 +479,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::faq.faq",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -586,16 +490,8 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::faq.faq",
       "properties": {
-        "fields": [
-          "title",
-          "body",
-          "faqCategory",
-          "adminGroups"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "body", "faqCategory", "adminGroups"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -606,16 +502,8 @@
       "action": "plugin::content-manager.explorer.update",
       "subject": "api::faq.faq",
       "properties": {
-        "fields": [
-          "title",
-          "body",
-          "faqCategory",
-          "adminGroups"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "body", "faqCategory", "adminGroups"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -659,10 +547,7 @@
           "innovationsLink.asset",
           "contactText"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -673,10 +558,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::footer.footer",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -687,10 +569,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::footer.footer",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -734,10 +613,7 @@
           "innovationsLink.asset",
           "contactText"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -781,10 +657,7 @@
           "innovationsLink.asset",
           "contactText"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -818,10 +691,7 @@
           "inbaPage",
           "inbaReleasesPage"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -832,10 +702,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::general.general",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -846,10 +713,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::general.general",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -883,10 +747,7 @@
           "inbaPage",
           "inbaReleasesPage"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -920,10 +781,7 @@
           "inbaPage",
           "inbaReleasesPage"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1034,10 +892,7 @@
           "announcementBannerSection.link.asset",
           "announcementBannerSection.variant"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1048,10 +903,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::homepage.homepage",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1062,10 +914,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::homepage.homepage",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1176,10 +1025,7 @@
           "announcementBannerSection.link.asset",
           "announcementBannerSection.variant"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1290,10 +1136,7 @@
           "announcementBannerSection.link.asset",
           "announcementBannerSection.variant"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1401,10 +1244,7 @@
           "menus.sections.links.url",
           "menus.sections.links.analyticsId"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1415,10 +1255,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::menu.menu",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1429,10 +1266,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::menu.menu",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1456,10 +1290,7 @@
           "menus.sections.links.url",
           "menus.sections.links.analyticsId"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1483,10 +1314,7 @@
           "menus.sections.links.url",
           "menus.sections.links.analyticsId"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1497,16 +1325,8 @@
       "action": "plugin::content-manager.explorer.create",
       "subject": "api::page-category.page-category",
       "properties": {
-        "fields": [
-          "title",
-          "shortTitle",
-          "color",
-          "icon"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "shortTitle", "color", "icon"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1517,10 +1337,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::page-category.page-category",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1531,10 +1348,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::page-category.page-category",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1545,16 +1359,8 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::page-category.page-category",
       "properties": {
-        "fields": [
-          "title",
-          "shortTitle",
-          "color",
-          "icon"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "shortTitle", "color", "icon"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1565,16 +1371,8 @@
       "action": "plugin::content-manager.explorer.update",
       "subject": "api::page-category.page-category",
       "properties": {
-        "fields": [
-          "title",
-          "shortTitle",
-          "color",
-          "icon"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "shortTitle", "color", "icon"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1617,10 +1415,7 @@
           "adminGroups",
           "hasWaves"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1631,10 +1426,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::page.page",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1645,10 +1437,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::page.page",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1691,10 +1480,7 @@
           "adminGroups",
           "hasWaves"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1737,10 +1523,7 @@
           "adminGroups",
           "hasWaves"
         ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1751,12 +1534,7 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::regulation-category.regulation-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "pictogram",
-          "regulations"
-        ]
+        "fields": ["title", "slug", "pictogram", "regulations"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1866,16 +1644,8 @@
       "action": "plugin::content-manager.explorer.create",
       "subject": "api::tag.tag",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "pageCategory",
-          "articles"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "slug", "pageCategory", "articles"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1886,10 +1656,7 @@
       "action": "plugin::content-manager.explorer.delete",
       "subject": "api::tag.tag",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1900,10 +1667,7 @@
       "action": "plugin::content-manager.explorer.publish",
       "subject": "api::tag.tag",
       "properties": {
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1914,16 +1678,8 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::tag.tag",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "pageCategory",
-          "articles"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "slug", "pageCategory", "articles"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -1934,16 +1690,8 @@
       "action": "plugin::content-manager.explorer.update",
       "subject": "api::tag.tag",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "pageCategory",
-          "articles"
-        ],
-        "locales": [
-          "sk",
-          "en"
-        ]
+        "fields": ["title", "slug", "pageCategory", "articles"],
+        "locales": ["sk", "en"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -2023,11 +1771,7 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::urban-study-category.urban-study-category",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "urbanStudies"
-        ]
+        "fields": ["title", "slug", "urbanStudies"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -2038,11 +1782,7 @@
       "action": "plugin::content-manager.explorer.read",
       "subject": "api::urban-study-state.urban-study-state",
       "properties": {
-        "fields": [
-          "title",
-          "slug",
-          "urbanStudies"
-        ]
+        "fields": ["title", "slug", "urbanStudies"]
       },
       "conditions": [],
       "actionParameters": {},
@@ -2066,10 +1806,7 @@
           "body",
           "approvalText",
           "regulations",
-          "urbanStudyParts.title",
-          "urbanStudyParts.text",
-          "urbanStudyParts.items.title",
-          "urbanStudyParts.items.media",
+          "urbanStudyParts",
           "links.label",
           "links.page",
           "links.article",
@@ -2120,10 +1857,7 @@
           "body",
           "approvalText",
           "regulations",
-          "urbanStudyParts.title",
-          "urbanStudyParts.text",
-          "urbanStudyParts.items.title",
-          "urbanStudyParts.items.media",
+          "urbanStudyParts",
           "links.label",
           "links.page",
           "links.article",
@@ -2156,10 +1890,7 @@
           "body",
           "approvalText",
           "regulations",
-          "urbanStudyParts.title",
-          "urbanStudyParts.text",
-          "urbanStudyParts.items.title",
-          "urbanStudyParts.items.media",
+          "urbanStudyParts",
           "links.label",
           "links.page",
           "links.article",

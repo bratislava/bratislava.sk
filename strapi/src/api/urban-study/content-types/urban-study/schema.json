@@ -61,9 +61,11 @@
       "mappedBy": "urbanStudies"
     },
     "urbanStudyParts": {
-      "type": "component",
-      "component": "sections.urban-study-part",
-      "repeatable": true
+      "type": "dynamiczone",
+      "components": [
+        "sections.urban-study-part",
+        "sections.links"
+      ]
     },
     "links": {
       "type": "component",

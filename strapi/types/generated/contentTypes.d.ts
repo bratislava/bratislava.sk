@@ -1529,7 +1529,7 @@ export interface ApiUrbanStudyUrbanStudy extends Struct.CollectionTypeSchema {
       'manyToOne',
       'api::urban-study-category.urban-study-category'
     >
-    urbanStudyParts: Schema.Attribute.Component<'sections.urban-study-part', true>
+    urbanStudyParts: Schema.Attribute.DynamicZone<['sections.urban-study-part', 'sections.links']>
     urbanStudyState: Schema.Attribute.Relation<
       'oneToOne',
       'api::urban-study-state.urban-study-state'
